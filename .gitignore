@@ -1,1 +1,10 @@
 /target
+
+# Ignore all files by default
+*
+
+# But track .rs files
+!*.rs
+
+# Track .gitignore itself
+!.gitignore
