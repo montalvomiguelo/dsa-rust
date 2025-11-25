@@ -1,10 +1,4 @@
-fn main() {
-    let numbers = vec![1, 2, 4, 6, 8, 9, 14, 15];
-    let target = 13;
-    println!("{}", check_for_target(numbers, target));
-}
-
-fn check_for_target(numbers: Vec<i32>, target: i32) -> bool {
+pub fn check_for_target(numbers: Vec<i32>, target: i32) -> bool {
     let mut left = 0;
     let mut right = numbers.len() - 1;
 
@@ -22,4 +16,15 @@ fn check_for_target(numbers: Vec<i32>, target: i32) -> bool {
     }
 
     false
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_check_for_target() {
+        let numbers = vec![1, 2, 4, 6, 8, 9, 14, 15];
+        assert_eq!(check_for_target(numbers, 13), true);
+    }
 }
