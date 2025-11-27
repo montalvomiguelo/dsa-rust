@@ -4,13 +4,12 @@ pub fn group_anagrams(strs: Vec<String>) -> Vec<Vec<String>> {
     let mut groups = HashMap::new();
 
     for s in strs {
-        let mut chars = s.chars().collect::<Vec<char>>();
-        chars.sort();
-        let key = chars.iter().collect::<String>();
+        let mut key = s.clone().into_bytes();
+        key.sort_unstable();
         groups.entry(key).or_insert(Vec::new()).push(s);
     }
 
-    groups.values().map(|v| v.clone()).collect()
+    groups.into_values().collect()
 }
 
 #[cfg(test)]
