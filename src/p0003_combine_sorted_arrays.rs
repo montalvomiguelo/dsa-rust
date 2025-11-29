@@ -1,7 +1,8 @@
 pub fn combine(arr1: &[i32], arr2: &[i32]) -> Vec<i32> {
     let mut i = 0;
     let mut j = 0;
-    let mut ans: Vec<i32> = Vec::new();
+    // Optimize allocation
+    let mut ans: Vec<i32> = Vec::with_capacity(arr1.len() + arr2.len());
 
     while i < arr1.len() && j < arr2.len() {
         let ni = arr1[i];
@@ -16,14 +17,13 @@ pub fn combine(arr1: &[i32], arr2: &[i32]) -> Vec<i32> {
         }
     }
 
-    while i < arr1.len() {
-        ans.push(arr1[i]);
-        i += 1;
+    // Slice optimization (bulk copy)
+    if i < arr1.len() {
+        ans.extend_from_slice(&arr1[i..])
     }
 
-    while j < arr2.len() {
-        ans.push(arr2[j]);
-        j += 1;
+    if j < arr2.len() {
+        ans.extend_from_slice(&arr2[j..])
     }
 
     ans
