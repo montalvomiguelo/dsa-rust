@@ -1,18 +1,22 @@
+use std::cmp::Ordering;
+
 pub fn two_sum(numbers: Vec<i32>, target: i32) -> bool {
     let mut left = 0;
     let mut right = numbers.len() - 1;
 
     while left < right {
-        let sum = numbers[left] + numbers[right];
-        if sum == target {
-            return true;
-        }
+        // Handle number overflow
+        let sum = match numbers[left].checked_add(numbers[right]) {
+            Some(s) => s,
+            None => return false,
+        };
 
-        if sum > target {
-            right -= 1;
-        } else {
-            left += 1;
-        }
+        // The "Match" pattern is cleaner than if / else if / else
+        match sum.cmp(&target) {
+            Ordering::Equal => return true,
+            Ordering::Greater => right -= 1,
+            Ordering::Less => left += 1,
+        };
     }
 
     false
