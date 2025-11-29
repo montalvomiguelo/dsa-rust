@@ -1,18 +1,18 @@
 pub fn is_subsequence(s: String, t: String) -> bool {
-    let mut i = 0;
-    let mut j = 0;
+    // Make a peekable iterator
+    let mut s_chars = s.bytes().peekable();
 
-    let s_chars = s.as_bytes();
-    let t_chars = t.as_bytes();
-
-    while i < s.len() && j < t.len() {
-        if s_chars[i] == t_chars[j] {
-            i += 1;
+    for c in t.bytes() {
+        // Peeek the current character
+        if let Some(&curr) = s_chars.peek() {
+            if c == curr {
+                s_chars.next();
+            }
         }
-        j += 1;
     }
 
-    i == s.len()
+    // Is iterator empty?
+    s_chars.peek().is_none()
 }
 
 #[cfg(test)]
