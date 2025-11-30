@@ -1,14 +1,14 @@
 pub fn find_length(nums: &[i32], k: i32) -> i32 {
     let mut left = 0;
     let mut ans = 0;
-    let mut curr = 0;
-    let n = nums.len();
+    // Handle potential overflow
+    let mut curr: i64 = 0;
 
-    for right in 0..n {
-        curr += nums[right];
+    for (right, &num) in nums.iter().enumerate() {
+        curr += num as i64;
 
-        while curr > k {
-            curr -= nums[left];
+        while curr > k as i64 {
+            curr -= nums[left] as i64;
             left += 1;
         }
 
