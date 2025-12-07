@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-pub fn minimum_card_pickup(cards: Vec<i32>) -> i32 {
+pub fn minimum_card_pickup(cards: &[i32]) -> i32 {
     let mut map = HashMap::new();
     let mut ans = usize::MAX;
     for (i, &card) in cards.iter().enumerate() {
@@ -18,6 +18,6 @@ mod tests {
     #[test]
     fn test_minimum_card_pickup() {
         let cards = vec![1, 2, 6, 2, 2];
-        assert_eq!(minimum_card_pickup(cards), 2);
+        assert_eq!(minimum_card_pickup(&cards), 2);
     }
 }

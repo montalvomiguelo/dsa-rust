@@ -1,4 +1,4 @@
-pub fn is_palindrome(s: String) -> bool {
+pub fn is_palindrome(s: &str) -> bool {
     let mut chars = s.bytes();
     // .next() pulls from front, .next_back() pulls from end
     while let (Some(c1), Some(c2)) = (chars.next(), chars.next_back()) {
@@ -15,6 +15,7 @@ mod tests {
 
     #[test]
     fn test_is_palindrome() {
-        assert_eq!(is_palindrome(String::from("racecar")), true);
+        let s = String::from("racecar");
+        assert_eq!(is_palindrome(&s), true);
     }
 }

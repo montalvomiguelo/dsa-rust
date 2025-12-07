@@ -1,4 +1,4 @@
-pub fn is_subsequence(s: String, t: String) -> bool {
+pub fn is_subsequence(s: &str, t: &str) -> bool {
     // Make a peekable iterator
     let mut s_chars = s.bytes().peekable();
 
@@ -21,6 +21,8 @@ mod test {
 
     #[test]
     fn test_is_subsequence() {
-        assert!(is_subsequence(String::from("abc"), String::from("ahbgdc")));
+        let s = String::from("abc");
+        let t = String::from("ahbgdc");
+        assert!(is_subsequence(&s, &t));
     }
 }

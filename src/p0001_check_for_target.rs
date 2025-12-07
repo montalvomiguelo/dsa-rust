@@ -1,14 +1,14 @@
-pub fn check_for_target(numbers: Vec<i32>, target: i32) -> bool {
+pub fn check_for_target(numbers: &[i32], target: &i32) -> bool {
     let mut left = 0;
     let mut right = numbers.len() - 1;
 
     while left < right {
         let sum = numbers[left] + numbers[right];
-        if sum == target {
+        if sum == *target {
             return true;
         }
 
-        if sum > target {
+        if sum > *target {
             right -= 1;
         } else {
             left += 1
@@ -25,6 +25,7 @@ mod tests {
     #[test]
     fn test_check_for_target() {
         let numbers = vec![1, 2, 4, 6, 8, 9, 14, 15];
-        assert_eq!(check_for_target(numbers, 13), true);
+        let target = 13;
+        assert_eq!(check_for_target(&numbers, &target), true);
     }
 }
